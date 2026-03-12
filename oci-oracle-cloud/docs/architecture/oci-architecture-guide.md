@@ -390,4 +390,4 @@ terraform version
 | Compartment | `ocid1.compartment.oc1..exemplo` |
 | Tenancy | `ocid1.tenancy.oc1..exemplo` |
 | AD | `TjOZ:SA-SAOPAULO-1-AD-1` |
-| ADW APEX | `G95D3985BD0D2FD-PODACADEMY` |
+| ADW APEX | `G95D3985BD0D2FD-PODACADEMY2` |
