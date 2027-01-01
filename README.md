@@ -21,19 +21,19 @@ O modelo final é a média de três: LightGBM, XGBoost e CatBoost. A comparaçã
 
 Recusar mais gente derruba a inadimplência, mas também manda embora bons clientes. Na nossa simulação, só o corte mais leve deu ganho:
 
-<picture>
+<p><picture>
   <source media="(max-width: 700px)" srcset="imagens/cortes-celular.png">
   <img src="imagens/cortes.png" alt="Resultado de cada corte do score, em milhões de reais. Corte 300: aprova 93%, 18,4% deles não pagam e ganha 1,7. Corte 400: aprova 83%, 15,6% não pagam e empata. Corte 500: aprova 70%, 12,5% não pagam e perde 6,3. Corte 600: aprova 54%, 9,7% não pagam e perde 17,1. Corte 700: aprova 36%, 7,2% não pagam e perde 32. Sem modelo, 21,3% não pagam.">
-</picture>
+</picture></p>
 
 É uma estimativa: usa a mediana da fatura em aberto como valor da perda. A conta completa está na [análise de valor](oci-oracle-cloud/docs/model/business-value-analysis.md).
 
 ## Como foi feito
 
-<picture>
+<p><picture>
   <source media="(max-width: 700px)" srcset="imagens/caminho-celular.png">
   <img src="imagens/caminho.png" alt="Caminho do dado em quatro etapas. Dados: 163 milhões de registros em 19 tabelas. Preparo: bronze, prata e ouro. Modelo: 110 de 357 variáveis e cinco modelos comparados. Score: nota de 0 a 1000, em que 60,6% da faixa mais baixa e 7,2% da mais alta não pagaram a primeira fatura.">
-</picture>
+</picture></p>
 
 1. **Dados:** mais de 160 milhões de registros em 19 tabelas, entre recargas, pagamentos, faturas e cadastro. A base é anonimizada e não acompanha o código.
 2. **Preparação:** camadas bronze, prata e ouro. No fim, 3,9 milhões de linhas, uma por cliente em cada um dos 6 meses, com 402 colunas.
