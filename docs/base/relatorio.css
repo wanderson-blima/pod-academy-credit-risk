@@ -1,0 +1,148 @@
+/* Página de um relatório de BI: abertura, relatório ao vivo, visita guiada, bastidores e prêmio. Cores e letra vêm de identidade.css.
+   Nasce em outputs/identidade-visual/modelos e vai para cada projeto com levar.cjs. */
+* { box-sizing: border-box; }
+html { color-scheme: light; scrollbar-color: var(--placa-luz) var(--ardosia); scroll-behavior: smooth; }
+body { margin: 0; background: var(--ardosia); font: 400 1.0625rem/1.6 var(--letra); font-synthesis: none; }
+.grafite, .branco { background: var(--fundo); color: var(--tinta); }
+.largura { max-width: 74rem; margin: 0 auto; padding: 0 1.5rem; }
+h1, h2, h3 { font-weight: 700; font-stretch: 108%; letter-spacing: -.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem); }
+p { margin: 0; max-width: 42rem; color: var(--tinta-2); text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; border-radius: 3px; }
+.branco :focus-visible { outline-color: var(--tinta); }
+
+/* abertura */
+.abertura { position: relative; overflow: hidden; background: var(--palco); }
+.abertura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.abertura.do-alto img { object-position: right top; }
+.abertura .largura { position: relative; min-height: 27rem; display: flex; flex-direction: column; padding-top: 1.75rem; padding-bottom: 3.5rem; }
+.assinatura { display: flex; align-items: center; gap: .7rem; font-weight: 600; font-size: .9375rem; margin-bottom: auto; }
+.assinatura .marca { height: 1.3rem; width: auto; display: block; overflow: visible; }
+.assinatura a { margin-left: auto; padding: .6rem 0; text-underline-offset: .25em; }
+.assinatura .casa { display: flex; align-items: center; gap: .7rem; margin-left: 0; color: inherit; text-decoration: none; } .assinatura .casa:hover { text-decoration: underline; text-decoration-color: var(--destaque); text-underline-offset: .35em; }
+h1 { font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4rem); line-height: 1.02; letter-spacing: -.028em; max-width: 11.5em; margin: 3rem 0 1.25rem; }
+.abertura p { max-width: 34rem; }
+.botoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.botao { display: inline-flex; align-items: center; gap: .6rem; min-height: 3rem; padding: 0 1.3rem; border-radius: .4rem; background: var(--destaque); color: var(--sobre-destaque); font-weight: 650; text-decoration: none; }
+.botao:hover { background: var(--destaque-toque); }
+.botao.segundo { background: none; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.botao.segundo:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.botao svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+
+/* o relatório ao vivo: começa na foto e só chama o Power BI quando a pessoa pede */
+.ao-vivo { padding: 4.5rem 0 1rem; }
+.ao-vivo h2, .visita h2 { margin-bottom: 1rem; }
+.moldura { position: relative; container-type: inline-size; margin-top: 2rem; border-radius: .7rem; overflow: hidden; background: var(--luz); }
+.moldura > img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.moldura iframe { display: block; width: 100%; height: calc(100cqw * 9 / 16 + 60px); border: 0; }
+.moldura .botao { position: absolute; left: 50%; top: 50%; translate: -50% -50%; min-height: 3.5rem; padding: 0 1.7rem; font-size: 1.125rem; white-space: nowrap; box-shadow: 0 .8rem 2.4rem color-mix(in srgb, var(--palco) 45%, transparent); }
+.moldura.abrindo > img, .moldura.aberta > img { position: absolute; inset: 0 0 auto; transition: opacity .6s; }
+.moldura.abrindo .botao { pointer-events: none; }
+.moldura.aberta > img { opacity: 0; pointer-events: none; }
+.moldura.aberta .botao { display: none; }
+.legenda { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; justify-content: space-between; margin-top: 1rem; font-size: .9375rem; max-width: none; }
+
+.so-celular { display: none; }
+
+/* a visita: a foto fica parada na tela e a câmera anda sobre ela conforme o texto passa */
+.visita { padding: 4.5rem 0 3rem; }
+/* o texto alinha com o resto da página e a foto vai até perto da borda da tela */
+.visita .largura { max-width: none; padding-left: max(1.5rem, calc((100% - 74rem) / 2 + 1.5rem)); }
+.roteiro { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 0 3.5rem; }
+.mirante { position: sticky; top: 8vh; grid-column: 2; grid-row: 1; height: 84vh; max-height: 44rem; border-radius: .7rem; overflow: hidden; background: var(--luz); align-self: start; }
+.camera { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
+.camera img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; }
+.camera img.antes { opacity: 1; }
+.camera img.agora { opacity: 1; z-index: 1; }
+.anel { position: absolute; z-index: 2; left: 0; top: 0; border: solid var(--vivo); border-width: calc(3px / var(--zoom, 1)); border-radius: calc(7px / var(--zoom, 1)); opacity: 0; }
+.anel.visto { opacity: 1; }
+.paradas { list-style: none; margin: 0; padding: 0; grid-column: 1; grid-row: 1; }
+.paradas li { min-height: 84vh; display: flex; flex-direction: column; justify-content: center; }
+.paradas li:last-child { min-height: 84vh; }
+.paradas h3 { font-size: 1.625rem; color: var(--tinta-2); transition: color .4s; }
+.paradas .agora h3 { color: var(--tinta); }
+.paradas p { margin-top: .8rem; }
+.paradas .onde { display: flex; gap: .7rem; margin-top: 1.2rem; font-size: .9375rem; line-height: 1.45; color: var(--tinta); }
+.onde i { flex: none; width: 1rem; height: 1rem; margin-top: .18rem; border: 3px solid var(--vivo); border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pronta .camera { transition: transform .95s cubic-bezier(.45, .05, .15, 1); }
+  .pronta .camera img.agora { animation: chega .45s .25s both; }
+  .pronta .anel { transition: opacity .3s; } .pronta .anel.visto { transition-delay: .9s; }
+  @keyframes chega { from { opacity: 0; } }
+}
+
+/* leitura */
+.leitura { padding: 4.5rem 0 5rem; }
+.leitura section + section { margin-top: 4.5rem; }
+.leitura h2 { margin-bottom: 1.25rem; }
+figure { margin: 0; min-width: 0; }
+figcaption { font-weight: 650; margin-bottom: .8rem; }
+.trilhos { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.trilho path { fill: none; stroke: var(--vivo); stroke-linejoin: round; }
+.trilho .ponta { fill: var(--vivo); stroke: none; }
+.trilho .aceso, .trilho .barra { display: none; }
+.lado-a-lado { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 5.5rem; align-items: center; margin-top: 2.25rem; }
+.lado-a-lado .quadro { background: var(--vao); border-radius: .7rem; padding: 1.25rem; }
+.lado-a-lado img { width: 100%; height: auto; border-radius: .3rem; }
+.feito { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; margin: 2.75rem 0 0; }
+.feito dt { font-weight: 700; font-size: 1.1875rem; letter-spacing: -.01em; }
+.feito dd { margin: .3rem 0 0; color: var(--tinta-2); max-width: 32rem; }
+.premio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem 4.5rem; align-items: center; }
+.premio img { width: 100%; height: auto; border-radius: .5rem; box-shadow: 0 0 0 1px var(--fio); }
+.premio p + p { margin-top: 1rem; }
+
+/* a conta da receita: a barra tem a proporção de verdade */
+.conta { margin: 2rem 0 0; }
+.conta .total { margin-bottom: 1rem; color: var(--tinta); font-size: 1.1875rem; } .conta .total b { display: inline; margin: 0; font-size: 1.625rem; }
+.conta .barra { display: flex; gap: .3rem; }
+.conta .barra > div { min-width: 0; }
+.conta .barra i { display: block; height: 4.5rem; border-radius: .35rem; background: var(--ardosia); }
+.conta .barra .outra i { background: var(--destaque); }
+.conta b { display: block; margin-top: .9rem; font-size: 1.1875rem; letter-spacing: -.01em; }
+.conta span { display: block; font-variant-numeric: tabular-nums; }
+.conta small { display: block; margin-top: .3rem; max-width: 30rem; font-size: .9375rem; line-height: 1.5; color: var(--tinta-2); }
+table { width: 100%; max-width: 60rem; border-collapse: collapse; margin-top: 2rem; }
+td, th { text-align: left; vertical-align: top; padding: .95rem 1.5rem .95rem 0; border-top: 1px solid var(--fio); }
+tr:last-child > * { border-bottom: 1px solid var(--fio); }
+th { width: 9rem; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td { color: var(--tinta-2); }
+
+/* rodapé com os outros projetos */
+footer { padding: 4rem 0 3.5rem; }
+.outros { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin: 1.75rem 0 3rem; padding: 0; }
+.outros a { display: block; text-decoration: none; font-weight: 650; line-height: 1.35; }
+.outros img { width: 100%; height: auto; border-radius: .5rem; margin-bottom: .9rem; transition: filter .2s; }
+.outros a:hover img { filter: brightness(1.15); } .outros a:hover { text-decoration: underline; text-decoration-color: var(--destaque); text-underline-offset: .3em; }
+footer p { font-size: .9375rem; max-width: 52rem; }
+
+@media (max-width: 60rem) {
+  .so-celular { display: inline; }
+  /* no celular a foto prende em cima e o texto passa embaixo */
+  .roteiro { display: block; }
+  .mirante { top: 0; z-index: 3; height: min(100vw, 52svh); max-height: none; margin: 0 -1.5rem; border-radius: 0; }
+  .paradas li { min-height: 54svh; justify-content: flex-start; padding-top: 2rem; }
+  .paradas li:last-child { min-height: 40svh; }
+  .lado-a-lado, .premio { grid-template-columns: minmax(0, 1fr); gap: 4rem 0; } .premio { gap: 2rem 0; }
+  .feito { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+@media (min-width: 40.01rem) and (max-width: 66rem) {
+  /* tela média: o texto passa por cima da foto, então ela some do lado esquerdo */
+  .abertura img { -webkit-mask-image: linear-gradient(90deg, transparent 42%, #000 95%); mask-image: linear-gradient(90deg, transparent 42%, #000 95%); }
+}
+@media (max-width: 40rem) {
+  .largura, .visita .largura { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .mirante { margin: 0 -1.25rem; }
+  .abertura .largura { min-height: 0; padding-bottom: 20rem; }
+  .abertura.do-alto .largura { padding-bottom: 22.5rem; }
+  .abertura img { top: auto; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+  h1 { margin-top: 2.25rem; }
+  .ao-vivo { padding-top: 3.5rem; }
+  .ao-vivo .moldura { margin: 1.75rem -1.25rem 0; border-radius: 0; }
+  .moldura .botao { min-height: 3rem; padding: 0 1.2rem; font-size: 1.0625rem; }
+  .outros { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .conta .barra { flex-direction: column; gap: 1.75rem; } .conta .barra > div { flex: none !important; } .conta .barra i { width: var(--parte, 100%); height: 2.5rem; }
+  tr { display: block; border-top: 1px solid var(--fio); padding: .95rem 0; } td, th { display: block; width: auto; border: 0 !important; padding: 0; } th { margin-bottom: .2rem; }
+}

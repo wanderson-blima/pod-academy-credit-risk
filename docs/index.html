@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem vai pagar a primeira fatura? Score de crédito para telecom, 3º lugar no Super Hackathon da PoD Academy</title>
+<meta name="description" content="Modelo que calcula o risco de um cliente novo não pagar a primeira fatura. Dá para mudar a nota mínima e ver quem é aprovado e quanto isso custa.">
+<meta name="theme-color" content="#0d0d0e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://wanderson-blima.github.io/pod-academy-credit-risk/">
+<meta property="og:title" content="Quem vai pagar a primeira fatura?">
+<meta property="og:description" content="Modelo de risco de crédito para telecom, 3º lugar no Super Hackathon da PoD Academy. Dá para escolher a nota mínima direto na página.">
+<meta property="og:image" content="https://wanderson-blima.github.io/pod-academy-credit-risk/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="base/marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base/identidade.css">
+<link rel="stylesheet" href="base/relatorio.css">
+<link rel="stylesheet" href="pagina.css">
+</head>
+<body>
+<header class="abertura grafite">
+  <picture><source media="(max-width: 40rem)" srcset="base/abertura-celular.jpg"><img src="base/abertura.jpg" alt="" width="1920" height="1080"></picture>
+  <div class="largura">
+    <div class="assinatura"><a class="casa" href="https://wanderson-blima.github.io/" title="Ver todos os projetos"><span id="marca"></span>Wanderson Lima</a><a href="https://github.com/wanderson-blima/pod-academy-credit-risk">Ver no GitHub</a></div>
+    <h1>Quem vai pagar a primeira fatura?</h1>
+    <p>Quando alguém sai do pré-pago para um plano com fatura, a operadora passa a correr o risco de não receber. Na Squad 02 criamos um modelo que calcula esse risco antes da aprovação, e com ele ficamos em 3º lugar no Super Hackathon da PoD Academy.</p>
+    <div class="botoes"><a class="botao" href="#decidir">Escolher quem é aprovado</a><a class="botao segundo" href="#caminho">Ver como foi feito</a></div>
+  </div>
+</header>
+<main>
+  <section class="decidir branco" id="decidir">
+    <div class="largura">
+      <h2>Escolha quem a operadora aprova</h2>
+      <p>O modelo dá uma nota de 0 a 1000 para cada pessoa, e quanto maior a nota, menor o risco. A operadora decide a partir de qual nota aprova, e recusar mais gente nem sempre compensa.</p>
+      <div class="mesa">
+        <div>
+          <div class="corte"><label for="nota">Nota mínima para aprovar <output id="nota-dita" for="nota">Nenhuma</output></label><input type="range" id="nota" min="0" max="5" step="1" value="0"><div class="marcas" aria-hidden="true"><span>Sem</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span></div></div>
+          <p class="resultado" aria-live="polite"></p>
+        </div>
+        <figure><div class="clientes" role="img"></div><figcaption class="chave"></figcaption></figure>
+      </div>
+      <div class="mesa saldos">
+        <div>
+          <h3>E se parte dos recusados voltar?</h3>
+          <p>Quem foi recusado e pagaria em dia ainda pode receber outra opção, como seguir no pré-pago ou começar com um limite menor.</p>
+          <div class="corte"><label for="volta">Bons clientes que voltam <output id="volta-dita" for="volta">0 de 10</output></label><input type="range" id="volta" min="0" max="10" step="1" value="0"></div>
+          <p class="resultado melhor" aria-live="polite"></p>
+        </div>
+        <figure><figcaption>Ganho ou perda em milhões de reais</figcaption><div class="colunas" role="group" aria-label="Escolher a nota mínima pelo resultado"></div></figure>
+      </div>
+      <p class="nota">É uma simulação com os 2,7 milhões de registros com resultado conhecido, e cada um vale R$ 44,89, a mediana da fatura em aberto. Quantos voltam é uma suposição sua, e a conta considera que eles rendem o mesmo valor. O cálculo está na <a href="https://github.com/wanderson-blima/pod-academy-credit-risk/blob/main/oci-oracle-cloud/docs/model/business-value-analysis.md">análise de valor</a>.</p>
+    </div>
+  </section>
+
+  <section class="visita grafite" id="caminho">
+    <div class="largura">
+      <h2>Do dado bruto até a nota</h2>
+      <div class="roteiro">
+        <div class="mirante palco" aria-hidden="true">
+          <div class="cena registros" data-cena="registros"></div>
+          <div class="cena variaveis" data-cena="variaveis filtro"></div>
+          <div class="cena modelos" data-cena="modelos"></div>
+          <div class="cena faixas" data-cena="faixas"></div>
+        </div>
+        <ol class="paradas">
+          <li data-cena="registros"><h3>163 milhões de registros</h3><p>Recargas, faturas, pagamentos e cadastro chegaram separados, e já sem identificar ninguém. Aqui cada bloco é 1 milhão de registros.</p><p class="onde">19 tabelas, de outubro de 2024 a março de 2025</p></li>
+          <li data-cena="variaveis"><h3>Uma linha por cliente em cada mês</h3><p>Depois da limpeza, tudo vira uma tabela só, com 3,9 milhões de linhas. Dela saem 357 variáveis que poderiam ajudar a prever, e agora cada bloco é uma delas, da mais forte para a mais fraca.</p><p class="onde">Camadas bronze, prata e ouro</p></li>
+          <li data-cena="filtro"><h3>De 357 variáveis ficam 110</h3><p>Saem as que quase não ajudam, e depois as que repetem outra, as que o modelo dispensa e as que mudam demais com o tempo. Por isso algumas das mais fortes também ficaram de fora.</p><p class="onde">IV, regressão L1, correlação e PSI</p></li>
+          <li data-cena="modelos"><h3>Cinco modelos no mesmo teste</h3><p>Treinamos com quatro meses e testamos em dois que eles não tinham visto. Os três melhores ficaram quase empatados, e a nota final é a média deles.</p><p class="onde">O KS mede o quanto a nota separa quem paga de quem não paga</p></li>
+          <li data-cena="faixas"><h3>Quanto menor a nota, maior o risco</h3><p>De cada 100 clientes com nota até 299, 61 não pagaram a primeira fatura. Com nota de 700 para cima, foram 7.</p><p class="onde">2,7 milhões de registros com resultado conhecido</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="leitura branco">
+    <div class="largura">
+      <section>
+        <h2>O que mais ajudou a prever</h2>
+        <p>Na primeira versão, somamos uma fonte de dados de cada vez para ver quanto cada uma melhorava o KS. Depois das notas de crédito de mercado, o que mais ajudou foi o histórico de recarga, que a operadora já tem de quem vem do pré-pago.</p>
+        <div class="fontes"></div>
+      </section>
+      <section>
+        <h2>O resultado em meses que o modelo não viu</h2>
+        <table>
+          <tr><th scope="row">0,350</th><td>de KS, que vai de 0 a 1. No treino era 0,394, e é normal cair um pouco em meses novos</td></tr>
+          <tr><th scope="row">0,737</th><td>de AUC. Pegando um cliente que pagou e um que não pagou, em 74 de cada 100 vezes a nota menor é a de quem não pagou</td></tr>
+          <tr><th scope="row">0,0008</th><td>de PSI, que mostra se as notas mudaram entre o treino e o teste. Até 0,10 é considerado estável</td></tr>
+          <tr><th scope="row">1,2 milhão</th><td>de registros não têm resultado conhecido. Eles têm nota média mais baixa e ficaram fora da simulação lá de cima</td></tr>
+        </table>
+      </section>
+      <section>
+        <h2>Como foi feito</h2>
+        <dl class="feito">
+          <div><dt>Em duas nuvens</dt><dd>O trabalho começou no Microsoft Fabric, com PySpark e Delta Lake, e depois foi levado para a Oracle Cloud, que tem a versão final.</dd></div>
+          <div><dt>Ambiente criado por código</dt><dd>O Terraform monta a infraestrutura, e o Airflow roda as etapas na ordem, da chegada do dado até a nota.</dd></div>
+          <div><dt>Acompanhamento do modelo</dt><dd>O monitoramento compara cada mês com o treino e avisa quando as notas ou as variáveis começam a mudar.</dd></div>
+          <div><dt>Squad e agentes de IA</dt><dd>Assumi a liderança da squad no meio do desafio, e usamos agentes de IA no desenvolvimento.</dd></div>
+        </dl>
+      </section>
+      <section class="premio">
+        <div>
+          <h2>O prêmio</h2>
+          <p>A Squad 02 ficou em 3º lugar no Super Hackathon Full Stack Dados &amp; Analytics, que a PoD Academy fez em parceria com uma empresa de telecomunicações, na infraestrutura da Oracle Cloud.</p>
+          <p>A avaliação olhou a solução para o negócio, as métricas do modelo, a documentação e as respostas da squad para executivos do mercado.</p>
+        </div>
+        <img src="fotos/certificado.jpg" width="1400" height="990" loading="lazy" alt="Certificado de 3º lugar no Super Hackathon Full Stack Dados &amp; Analytics da PoD Academy, em nome de Wanderson Barbosa Lima, da squad 2, de 27 de abril de 2026.">
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="grafite"><div class="largura">
+  <h2>Outros projetos</h2>
+  <ul class="outros">
+    <li><a href="https://wanderson-blima.github.io/teste-de-conhecimento-ia/"><img src="outros/ia.jpg" width="800" height="420" loading="lazy" alt="">Teste de Conhecimento da IA</a></li>
+    <li><a href="https://wanderson-blima.github.io/power-bi-substance-abuse/"><img src="outros/saude.jpg" width="800" height="420" loading="lazy" alt="">O relatório que fugiu do padrão, premiado no Power BI Challenge 23</a></li>
+    <li><a href="https://wanderson-blima.github.io/power-bi-hotel-revenue/"><img src="outros/hotel.jpg" width="800" height="420" loading="lazy" alt="">De onde vem a receita do hotel, 2º lugar no Power BI Challenge 22</a></li>
+  </ul>
+  <p>A base é anonimizada e não acompanha o código. O ambiente do hackathon foi desligado, então o repositório serve para leitura e reaproveitamento.</p>
+</div></footer>
+<script src="base/blocos.js"></script>
+<script src="dados.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

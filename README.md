@@ -1,10 +1,12 @@
-![Quem vai pagar a primeira fatura? Modelo feito pela Squad 02 no Super Hackathon da PoD Academy, 3º lugar.](imagens/capa.jpg)
+<a href="https://wanderson-blima.github.io/pod-academy-credit-risk/"><img src="docs/cartao.jpg" alt="Quem vai pagar a primeira fatura? Modelo de risco de crédito para telecom, 3º lugar no Super Hackathon da PoD Academy."></a>
 
 # Score de crédito para telecom
 
+**[Abrir a página](https://wanderson-blima.github.io/pod-academy-credit-risk/)** para escolher a nota mínima, ver quem é aprovado e quanto isso rende, e acompanhar o caminho do dado bruto até a nota.
+
 Quando um cliente sai do pré-pago para um plano com fatura, a operadora passa a correr o risco de não receber. Este projeto calcula, antes da aprovação, a chance de a pessoa não pagar a primeira fatura.
 
-Feito pela **Squad 02** no Super Hackathon Full Stack Dados & Analytics da PoD Academy, em parceria com a Claro e a Oracle. Ficamos em **3º lugar**. Assumi a liderança da squad no meio do desafio.
+Feito pela **Squad 02** no Super Hackathon Full Stack Dados & Analytics da PoD Academy, em parceria com uma empresa de telecomunicações e a Oracle. Ficamos em **3º lugar**. Assumi a liderança da squad no meio do desafio.
 
 ## Resultado
 
@@ -42,6 +44,10 @@ Recusar mais gente derruba a inadimplência, mas também manda embora bons clien
 5. **Operação:** score em lote, monitoramento de mudança nos dados e orquestração com Airflow.
 
 O trabalho começou no Microsoft Fabric e depois foi levado para a Oracle Cloud, com infraestrutura em Terraform. Usamos agentes de IA no desenvolvimento.
+
+## Prêmio
+
+<img src="docs/fotos/certificado.jpg" width="560" alt="Certificado de 3º lugar no Super Hackathon Full Stack Dados &amp; Analytics da PoD Academy, da squad 2">
 
 ## Onde está cada coisa
 

@@ -1,0 +1,32 @@
+/* Gerado de tokens.json por tokens.cjs. Não edite aqui. */
+@font-face { font-family: "Archivo"; src: url("archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+
+:root {
+  --ardosia: #161617;   /* fundo escuro e texto no claro; medido na foto da capa do LinkedIn */
+  --palco: #0d0d0e;   /* atrás de foto escura */
+  --placa: #37373a;   /* bloco neutro */
+  --placa-luz: #59595d;   /* aresta e passagem do cursor em cima da placa */
+  --luz: #f3f3f2;   /* texto em cima de placa ou de foto */
+  --codigo: #7b7c82;   /* na arquitetura: etapa feita por código */
+  --pessoa: #dcdcde;   /* na arquitetura: etapa feita por pessoa */
+  --destaque: #dd9a3e;   /* acerto, IA, página atual; é preenchimento, nunca texto no branco */
+  --destaque-luz: #f3c078;   /* aresta do destaque */
+  --destaque-toque: #e9ab55;   /* botão com o cursor em cima */
+  --sobre-destaque: #19150f;   /* texto em cima do destaque */
+  --erro: #c8492f;   /* só resposta errada, sempre com o X e o bloco torto */
+  --letra: "Archivo", "Segoe UI", sans-serif;
+}
+
+/* superfícies: a mesma classe troca o papel de todas as cores */
+/* capas, vídeos e o que precisa parar o dedo */
+.grafite { --vivo: var(--destaque); --fundo: var(--ardosia); --tinta: #f3f3f2; --tinta-2: #b3b3b6; --fio: #3a3a3d; --vao: #222224; --vao-borda: #69696e; --destaque-fio: var(--destaque-luz); --erro-texto: #f08a72; }
+/* ler: posts, tabelas, páginas */
+.branco { --vivo: #cf862a; --fundo: #ffffff; --tinta: #161618; --tinta-2: #57585c; --fio: #dcdddf; --vao: #f1f2f3; --vao-borda: #8c8f93; --destaque-fio: #b3741f; --erro-texto: #a83519; }
+/* uma frase só por carrossel */
+.cheio { --vivo: #fbf6ec; --fundo: var(--destaque); --tinta: var(--sobre-destaque); --tinta-2: rgb(25 21 15 / .84); --fio: rgb(25 21 15 / .28); --vao: rgb(25 21 15 / .1); --vao-borda: rgb(25 21 15 / .55); --destaque-fio: rgb(25 21 15 / .6); --erro-texto: var(--sobre-destaque); }
+
+/* segunda opção de destaque */
+.turquesa { --destaque: #2fb5b2; --destaque-luz: #9be3e0; --destaque-toque: #4cc7c4; }
+.turquesa.branco { --vivo: #1f9a97; --destaque-fio: #1b8583; }
+
+::selection { background: var(--destaque); color: var(--sobre-destaque); }
