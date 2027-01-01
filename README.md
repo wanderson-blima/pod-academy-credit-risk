@@ -2,7 +2,7 @@
 
 # Score de crédito para telecom
 
-**[Abrir a página](https://wanderson-blima.github.io/pod-academy-credit-risk/)** para escolher a nota mínima, ver quem é aprovado e quanto isso rende, e acompanhar o caminho do dado bruto até a nota.
+**[Abrir a página](https://wanderson-blima.github.io/pod-academy-credit-risk/)** para escolher a nota mínima, ver quem é aprovado e quanto isso rende, e entender como a nota é calculada.
 
 Quando um cliente sai do pré-pago para um plano com fatura, a operadora passa a correr o risco de não receber. Este projeto calcula, antes da aprovação, a chance de a pessoa não pagar a primeira fatura.
 
